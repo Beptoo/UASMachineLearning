@@ -1,20 +1,20 @@
-# Maths Answer Prediction
+# Prediksi Jawaban Matematika
 
-A machine-learning coursework project that predicts whether a student will answer the next multiple-choice maths question correctly, using their previous answers and the next question's ID. The app also graphs the student's actual quiz results by subject.
+Proyek tugas machine learning untuk memprediksi peluang siswa menjawab soal matematika pilihan ganda berikutnya dengan benar. Model menggunakan riwayat jawaban siswa dan ID soal yang akan dikerjakan. Aplikasi juga menampilkan grafik hasil kuis berdasarkan bidang matematika.
 
-The original experiment compares **1D CNN + question embeddings** with five and ten previous answers. The upgrade compares a retrained CNN baseline, topic-aware CNN, topic-aware GRUs and a CatBoost benchmark. **The final app uses an equal-weight ensemble of three topic-aware GRUs**, selected using validation accuracy. The original CNN experiment remains in this repository for comparison.
+Eksperimen awal membandingkan **1D CNN + question embedding** dengan riwayat lima dan sepuluh jawaban. Eksperimen lanjutan membandingkan CNN baseline yang dilatih ulang, CNN dengan informasi topik, GRU dengan informasi topik, dan CatBoost. **Aplikasi akhir menggunakan ensemble tiga GRU dengan bobot rata-rata yang sama**, dipilih berdasarkan akurasi validasi. Eksperimen CNN awal tetap disertakan sebagai pembanding.
 
-## Run the app
+## Menjalankan aplikasi
 
-On Windows with **Python 3.12** installed:
+Untuk Windows yang sudah memiliki **Python 3.12**:
 
-1. Clone or download this repository.
-2. Open the `app` folder and double-click **`start_demo.cmd`**.
-3. Wait for the model to load, then open **http://localhost:8767**.
+1. Clone atau unduh repositori ini.
+2. Buka folder `app`, lalu klik dua kali **`start_demo.cmd`**.
+3. Tunggu hingga model selesai dimuat, lalu buka **http://localhost:8767**.
 
-The launcher creates a local virtual environment and installs CPU PyTorch and the other Python dependencies. A GPU is **not required** to run the app. Keep its console open; press Ctrl+C there to stop it. The first launch requires an internet connection for dependencies. The trained weights and question images are included.
+Launcher akan membuat virtual environment lokal dan memasang PyTorch versi CPU beserta dependensi lainnya. Aplikasi **tidak memerlukan GPU**. Biarkan jendela konsol tetap terbuka selama aplikasi digunakan; tekan Ctrl+C di konsol untuk menghentikannya. Koneksi internet diperlukan pada penggunaan pertama untuk mengunduh dependensi. Bobot model dan gambar soal sudah disertakan.
 
-Manual setup, from the repository root:
+Untuk menjalankannya secara manual, gunakan perintah berikut dari direktori utama repositori:
 
 ```powershell
 py -3.12 -m venv app/.venv
@@ -23,71 +23,71 @@ app/.venv/Scripts/python.exe -m pip install -r app/requirements.txt
 app/.venv/Scripts/python.exe app/app.py
 ```
 
-On another OS, use a Python 3.12 virtual environment, install a compatible PyTorch build plus `app/requirements.txt`, and run `python app/app.py`.
+Untuk sistem operasi lain, buat virtual environment Python 3.12, pasang PyTorch yang sesuai beserta dependensi di `app/requirements.txt`, lalu jalankan `python app/app.py`.
 
-This is a local Python application. **GitHub Pages cannot run its PyTorch backend.** A localhost link works only on the computer running the app.
+Aplikasi berjalan secara lokal menggunakan Python. **GitHub Pages tidak dapat menjalankan backend PyTorch-nya.** Tautan localhost hanya dapat dibuka pada komputer yang menjalankan aplikasi.
 
-## What the app does
+## Fitur aplikasi
 
-- Shows real Eedi question images with four answer choices.
-- Collects ten warm-up answers, then displays the predicted probability **before** questions 11–15 are answered.
-- Uses the latest available answers, up to 50, plus question topics and the next question ID. Model weights stay fixed during the quiz.
-- Checks answers on the backend; it does not send the answer key before submission.
-- Shows a subject graph for **Number, Algebra, and Geometry and Measure**, including correct/incorrect counts, percentages, and a quiz-specific practice suggestion. This graph summarises observed answers; it is not another ML prediction.
-- Flags subjects with fewer than three attempts. A short quiz is not a general assessment of mathematics ability.
+- Menampilkan gambar soal asli Eedi dengan empat pilihan jawaban.
+- Mengumpulkan sepuluh jawaban pemanasan, lalu menampilkan probabilitas prediksi **sebelum** siswa menjawab soal 11–15.
+- Menggunakan riwayat terbaru hingga 50 jawaban, informasi topik, dan ID soal berikutnya. Bobot model tetap selama kuis berlangsung.
+- Memeriksa jawaban melalui backend. Kunci jawaban tidak dikirim sebelum pengguna menjawab.
+- Menampilkan grafik untuk **Number, Algebra, dan Geometry and Measure**, berisi jumlah jawaban benar/salah, persentase, dan saran latihan berdasarkan hasil kuis. Grafik ini merupakan ringkasan jawaban yang sudah dikerjakan, bukan prediksi ML tambahan.
+- Memberi penanda pada bidang yang baru memiliki kurang dari tiga jawaban. Kuis singkat ini belum cukup untuk menilai kemampuan matematika secara umum.
 
-## Measured results
+## Hasil eksperimen
 
-The accuracy upgrade used **750,131 training examples from 2,753 students**, **192,009 validation examples from 737 students**, and **186,977 new test examples from 689 students**.
+Eksperimen lanjutan menggunakan **750.131 contoh pelatihan dari 2.753 siswa**, **192.009 contoh validasi dari 737 siswa**, dan **186.977 contoh pengujian baru dari 689 siswa**.
 
-| Model | New test accuracy | ROC AUC | Log loss |
+| Model | Akurasi pengujian baru | ROC AUC | Log loss |
 |---|---:|---:|---:|
-| Retrained ten-answer CNN baseline | 70.29% | 0.7682 | 0.5702 |
-| Topic-aware CNN | 71.82% | 0.7852 | 0.5504 |
-| Topic/history CatBoost | 71.33% | 0.7790 | 0.5597 |
-| **Selected topic-aware GRU ensemble** | **72.24%** | **0.7903** | **0.5446** |
+| CNN baseline dengan sepuluh jawaban, dilatih ulang | 70,29% | 0,7682 | 0,5702 |
+| CNN dengan informasi topik | 71,82% | 0,7852 | 0,5504 |
+| CatBoost dengan fitur topik dan riwayat | 71,33% | 0,7790 | 0,5597 |
+| **Ensemble GRU dengan informasi topik yang dipilih** | **72,24%** | **0,7903** | **0,5446** |
 
-The selected ensemble averages seeds 42, 43 and 44 and uses a classification threshold of **0.49**, chosen on validation. The gain over the retrained baseline is **1.95 percentage points on the same new test split**. For examples with 10–19 prior answers, accuracy was **72.81%** on 6,981 examples. **The experiment did not reach 90% accuracy.** ROC AUC is not accuracy.
+Ensemble terpilih merata-ratakan prediksi model dengan seed 42, 43, dan 44. Ambang klasifikasi **0,49** ditentukan menggunakan data validasi. Peningkatannya terhadap baseline yang dilatih ulang adalah **1,95 poin persentase pada pembagian data uji baru yang sama**. Pada contoh dengan riwayat 10–19 jawaban, akurasi mencapai **72,81%** dari 6.981 contoh. **Eksperimen belum mencapai akurasi 90%.** ROC AUC berbeda dari akurasi.
 
-The original CNN experiment scored 70.41% accuracy and 0.7704 AUC on its original test set. The upgrade uses a **different test split**, so its gain must be compared with the retrained baseline above, not directly with that historical 70.41% score.
+Eksperimen CNN awal menghasilkan akurasi 70,41% dan AUC 0,7704 pada data uji awal. Eksperimen lanjutan memakai **pembagian data uji yang berbeda**, sehingga peningkatannya harus dibandingkan dengan baseline yang dilatih ulang pada tabel di atas, bukan langsung dengan skor awal 70,41%.
 
-## Training in Google Colab
+## Pelatihan di Google Colab
 
-Upload either notebook from `notebooks/` to Colab, choose a **T4 GPU**, and run its cells. Both notebooks are self-contained and download the required data from the official public ZIP; no Kaggle key is needed. Mount your own Google Drive when prompted to retain checkpoints and exports.
+Unggah salah satu notebook dari folder `notebooks/` ke Colab, pilih **GPU T4**, lalu jalankan seluruh sel. Kedua notebook sudah memuat kode yang diperlukan dan mengunduh data dari ZIP publik resmi, tanpa memerlukan kunci Kaggle. Hubungkan Google Drive milik sendiri saat diminta agar checkpoint dan hasil ekspor tersimpan.
 
-- `Eedi_Maths_5_vs_10_Training.ipynb`: original CNN history-length comparison.
-- `Eedi_Maths_Accuracy_Upgrade.ipynb`: topic/history model comparison and selected ensemble.
+- `Eedi_Maths_5_vs_10_Training.ipynb`: perbandingan panjang riwayat pada eksperimen CNN awal.
+- `Eedi_Maths_Accuracy_Upgrade.ipynb`: perbandingan model dengan informasi topik dan riwayat, termasuk ensemble terpilih.
 
-The exported results ZIP contains a `deployment/` folder with the model, feature assets and question images. The `training/` folder contains the reusable training source; embedded notebook code must be regenerated or updated separately if this source is changed.
+ZIP hasil ekspor berisi folder `deployment/` yang memuat model, aset fitur, dan gambar soal. Folder `training/` berisi modul pelatihan yang dapat digunakan kembali. Jika modul tersebut diubah, kode yang tertanam di dalam notebook perlu diperbarui atau dibuat ulang secara terpisah.
 
-### Evaluation protocol and limits
+### Protokol evaluasi dan keterbatasan
 
-- Split by student, not by random response windows.
-- Use only strictly earlier answers for each target; exclude same-timestamp target answers. Timestamps have minute precision, so ordering among tied older history events is uncertain.
-- Fit vocabulary and correctness-rate statistics only on training students; exclude four questions with inconsistent answer keys.
-- The upgrade excludes the original test students. It retrains all new models from scratch on 80% of the original training students, reserves the remaining 20% for the new test, and reuses original validation students for selection. Historical v1 had seen the new-test students, so **v1 weights are not reused** in this experiment.
-- Select models, blending weights and thresholds on validation. Save the frozen selection before scoring the new test. No subsequent tuning on those exposed test scores was performed.
-- Evaluate new learners answering **known question-bank items**. The ID-based model does not understand arbitrary new question images or text.
-- Predicting correctness does not establish improved learning outcomes; that would require a separate classroom study.
+- Data dibagi berdasarkan siswa, bukan dengan mengacak potongan riwayat jawaban.
+- Riwayat untuk setiap target hanya menggunakan jawaban dengan waktu yang benar-benar lebih awal. Jawaban dengan waktu sama seperti target tidak dimasukkan. Ketelitian waktu hanya sampai menit, sehingga urutan jawaban lama yang memiliki waktu sama tidak dapat dipastikan.
+- Kosakata ID soal dan statistik tingkat jawaban benar hanya dihitung dari siswa pada data pelatihan. Empat soal dengan kunci jawaban yang tidak konsisten dikeluarkan.
+- Eksperimen lanjutan tidak menggunakan siswa dari data uji awal. Seluruh model baru dilatih dari awal pada 80% siswa pelatihan awal, sedangkan 20% sisanya menjadi data uji baru. Siswa validasi awal digunakan kembali untuk pemilihan model. Model v1 sebelumnya pernah melihat siswa yang kini masuk data uji baru, sehingga **bobot v1 tidak digunakan kembali** dalam eksperimen ini.
+- Model, bobot penggabungan prediksi, dan ambang klasifikasi dipilih berdasarkan validasi. Pilihan akhir disimpan sebelum evaluasi pada data uji baru. Tidak dilakukan tuning lanjutan berdasarkan skor uji yang sudah diketahui tersebut.
+- Evaluasi mengukur prediksi untuk siswa baru yang menjawab **soal yang sudah dikenal model**. Model berbasis ID ini belum dapat memahami sembarang gambar atau teks soal baru.
+- Ketepatan prediksi belum membuktikan peningkatan hasil belajar. Manfaat tersebut memerlukan pengujian terpisah dalam kegiatan belajar.
 
-## Repository layout
+## Struktur repositori
 
 ```text
-app/          Python backend, minimal frontend, trained models, question assets
-notebooks/    Self-contained Colab notebooks
-training/     Reusable training modules
-results/      Report tables, summaries, audit/configuration and learning curves
-tests/        Local integration checks using the included trained model
+app/          Backend Python, frontend sederhana, model terlatih, dan aset soal
+notebooks/    Notebook Colab yang dapat dijalankan secara mandiri
+training/     Modul pelatihan yang dapat digunakan kembali
+results/      Tabel hasil, ringkasan, audit/konfigurasi, dan kurva pelatihan
+tests/        Pengujian integrasi lokal menggunakan model yang disertakan
 ```
 
-Raw response datasets, local environments, user quiz sessions, and large per-response prediction dumps are excluded. Dataset provenance and attribution are in [DATA_SOURCE.md](DATA_SOURCE.md). Additional app details are in [app/README.md](app/README.md).
+Dataset jawaban mentah, environment lokal, sesi kuis pengguna, dan berkas prediksi besar per respons tidak disertakan. Asal dataset dan atribusinya dijelaskan di [DATA_SOURCE.md](DATA_SOURCE.md). Rincian aplikasi tersedia di [app/README.md](app/README.md).
 
-## Checks
+## Pengujian
 
-After installing dependencies:
+Setelah dependensi terpasang, jalankan:
 
 ```powershell
 app/.venv/Scripts/python.exe -m unittest discover -s tests -v
 ```
 
-Verification includes genuine model inference, warm-up/prediction boundaries, full quiz completion, answer validation, subject totals, and restart behaviour. Local CPU inference was also compared with a saved Colab GPU output within 1e-5. Full browser checks were completed for the quiz and subject graph; a clean first-install launcher and mobile viewport were not separately tested.
+Pemeriksaan mencakup inferensi model terlatih, batas antara pemanasan dan prediksi, penyelesaian seluruh kuis, validasi jawaban, jumlah jawaban per bidang, dan mulai ulang kuis. Hasil inferensi CPU lokal juga dibandingkan dengan keluaran GPU Colab yang tersimpan, dengan toleransi 1e-5. Alur kuis dan grafik bidang sudah diperiksa melalui browser. Instalasi pertama melalui launcher pada environment kosong dan tampilan pada ukuran layar ponsel belum diuji secara terpisah.
