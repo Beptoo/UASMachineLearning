@@ -1,0 +1,26 @@
+{
+  "name": "neural_seed_ensemble",
+  "members": [
+    "topic_gru_seed42",
+    "topic_gru_seed43",
+    "topic_gru_seed44"
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "threshold": 0.49000000000000005,
+  "minimum_history": 10,
+  "maximum_history": 50,
+  "validation": {
+    "name": "neural_seed_ensemble",
+    "accuracy": 0.7252732944809879,
+    "roc_auc": 0.7951805078812881,
+    "log_loss": 0.5394799884004384,
+    "brier_score": 0.1825184626917514,
+    "f1": 0.7381068226275705,
+    "threshold": 0.49000000000000005
+  },
+  "selection_rule": "validation accuracy, then log loss; fixed candidate models, blends and threshold grid"
+}

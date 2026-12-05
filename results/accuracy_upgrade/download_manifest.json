@@ -1,0 +1,20 @@
+{
+  "source": "https://dqanonymousdata.blob.core.windows.net/neurips-public/data.zip",
+  "paper": "https://proceedings.mlr.press/v133/wang21a.html",
+  "archive_bytes": 656787242,
+  "files": {
+    "data/train_data/train_task_3_4.csv": {
+      "bytes": 31731601,
+      "sha256": "8bdbe55a310641f9e59caffbff2eac85da0b2f6c6b2bb99fa69922296f52a4e1"
+    },
+    "data/metadata/answer_metadata_task_3_4.csv": {
+      "bytes": 73137422,
+      "sha256": "f985269919d20a9e13eb8656b8472e1ba5e866e5869353593895161767b4ea91"
+    },
+    "data/metadata/question_metadata_task_3_4.csv": {
+      "bytes": 22789,
+      "sha256": "44204e3450d0a2298fef0d940677fcd7c373b43f994cd5fec1d7381aff95001b"
+    }
+  },
+  "question_images": 948
+}

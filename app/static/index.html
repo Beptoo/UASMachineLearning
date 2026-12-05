@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths practice</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/topic-chart.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">MATHS PRACTICE</span><button id="restart" class="text-button" hidden>Start again</button></header>
+    <section id="intro">
+      <h1>A few questions.<br>A prediction for you.</h1>
+      <p class="lead">Answer <span id="warmup-count">10</span> warm-up questions. Then see your estimated chance of getting each of the next five right.</p>
+      <p>Choose A, B, C or D from the question image. Take your time.</p>
+      <button id="start" class="primary">Start practice</button>
+    </section>
+    <section id="quiz" hidden aria-label="Maths quiz">
+      <div class="progress-label"><span id="question-count"></span><span id="phase"></span></div>
+      <progress id="progress" value="0" max="15" aria-label="Quiz progress"></progress>
+      <div id="prediction" class="prediction" aria-live="polite"></div>
+      <img id="question-image" alt="Maths question with four answer choices labelled A, B, C and D">
+      <fieldset id="choices"><legend>Your answer</legend>
+        <label><input type="radio" name="choice" value="1"><span>A</span></label>
+        <label><input type="radio" name="choice" value="2"><span>B</span></label>
+        <label><input type="radio" name="choice" value="3"><span>C</span></label>
+        <label><input type="radio" name="choice" value="4"><span>D</span></label>
+      </fieldset>
+      <div id="feedback" role="status" hidden></div>
+      <button id="submit" class="primary" disabled>Check answer</button>
+      <button id="next" class="primary" hidden>Next question</button>
+    </section>
+    <section id="results" hidden aria-labelledby="result-heading">
+      <span class="eyebrow">PRACTICE COMPLETE</span>
+      <h1 id="result-heading"></h1>
+      <p id="result-copy"></p>
+      <h2>Your predicted questions</h2>
+      <div class="table-wrap"><table><thead><tr><th>Question</th><th>Estimated chance</th><th>Your answer</th></tr></thead><tbody id="result-rows"></tbody></table></div>
+      <p class="muted">A probability is an estimate, not a guarantee. These five answers are a demo, not a measure of your overall maths ability.</p>
+      <button id="again" class="primary">Try again</button>
+    </section>
+    <details id="topic-panel" hidden>
+      <summary>Your topic graph</summary>
+      <p>How you answered in this quiz, grouped by the dataset’s subject labels.</p>
+      <div class="chart-legend"><span class="legend-correct">Correct</span><span class="legend-incorrect">Incorrect</span></div>
+      <div id="topic-chart" aria-label="Correct and incorrect answers by maths topic"></div>
+      <p id="topic-insight"></p>
+      <p class="muted">A short quiz gives an early indication. Question difficulty and the small number of answers affect each topic’s score; this is not a diagnosis of your overall ability.</p>
+    </details>
+    <p id="error" class="error" role="alert" hidden></p>
+    <details id="model-details"><summary>About the model</summary>
+      <p>A topic-aware GRU ensemble trained on Eedi answer histories. Predictions start after <span id="model-history">10</span> answers and can use up to 50 recent answers, question topics and the next question’s ID. Its trained weights stay fixed during this quiz.</p>
+      <div id="model-metrics"></div>
+      <p class="muted">Evaluated on 689 held-out students answering known questions. This experiment reached 72.2% accuracy, compared with 70.3% for a retrained CNN baseline on the same new split. It did not reach 90%. Classroom learning benefits have not been tested.</p>
+    </details>
+    <footer>Question images: Eedi, NeurIPS 2020 Education Challenge. Coursework demonstration.</footer>
+  </main>
+</body>
+</html>

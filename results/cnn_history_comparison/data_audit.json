@@ -1,0 +1,51 @@
+{
+  "source_rows": 1382727,
+  "inconsistent_answer_key_questions_excluded": [
+    43,
+    84,
+    206,
+    860
+  ],
+  "inconsistent_answer_key_rows_removed": 5074,
+  "missing_timestamp_rows_removed": 0,
+  "repeated_student_question_rows_removed": 0,
+  "retained_response_rows": 1377653,
+  "question_vocab_size": 944,
+  "protocol": "70/15/15 disjoint students; first attempts only; strictly earlier timestamps; identical targets with >=10 prior answers for both history lengths",
+  "split_seed": 42,
+  "splits": {
+    "train": {
+      "students": 3442,
+      "examples": 937108,
+      "positive_rate": 0.5333654284477234,
+      "unknown_target_fraction": 0.0
+    },
+    "validation": {
+      "students": 737,
+      "examples": 192009,
+      "positive_rate": 0.5442505478858948,
+      "unknown_target_fraction": 0.0
+    },
+    "test": {
+      "students": 739,
+      "examples": 196134,
+      "positive_rate": 0.5294543504714966,
+      "unknown_target_fraction": 0.0
+    }
+  },
+  "known_question_coverage": {
+    "train": {
+      "candidate_examples": 937108,
+      "examples_excluded_for_unseen_question": 0
+    },
+    "validation": {
+      "candidate_examples": 192009,
+      "examples_excluded_for_unseen_question": 0
+    },
+    "test": {
+      "candidate_examples": 196134,
+      "examples_excluded_for_unseen_question": 0
+    }
+  },
+  "limitation": "Minute-level timestamp ties excluded from target histories; tied historical events ordered by AnswerId for reproducibility, not proven within-minute order."
+}

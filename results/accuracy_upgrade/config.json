@@ -1,0 +1,12 @@
+{
+  "seed": 20261205,
+  "epochs": 15,
+  "patience": 3,
+  "batch_size": 1024,
+  "extra_seeds": [
+    43,
+    44
+  ],
+  "tree_iterations": 1200,
+  "max_students": null
+}

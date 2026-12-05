@@ -1,0 +1,44 @@
+{
+  "selected_history_length": 10,
+  "selected_seed": 42,
+  "selection_rule": "Highest validation ROC AUC over both lengths and seeds; test never selects model",
+  "selected_validation": {
+    "roc_auc": 0.775090341913167,
+    "pr_auc": 0.8121570442732295,
+    "accuracy": 0.708784484060643,
+    "f1": 0.7217943359802576,
+    "log_loss": 0.563493157043619,
+    "brier_score": 0.19144054549071496
+  },
+  "selected_test": {
+    "roc_auc": 0.7704456820256265,
+    "pr_auc": 0.802819616476107,
+    "accuracy": 0.7041461449825119,
+    "f1": 0.7077387997683144,
+    "log_loss": 0.5675815354602627,
+    "brier_score": 0.193423722879295
+  },
+  "cnn_seed_results": {
+    "5": {
+      "test_auc_mean": 0.7582874906570969,
+      "test_auc_sd": 0.00024150810865866283
+    },
+    "10": {
+      "test_auc_mean": 0.7707713354331821,
+      "test_auc_sd": 0.0005257836563006247
+    }
+  },
+  "paired_comparison": {
+    "metric": "test log_loss(10) - log_loss(5); negative favours 10",
+    "difference": -0.013639057986438274,
+    "ci95": [
+      -0.01574736827696941,
+      -0.011725619172468277
+    ],
+    "bootstrap_unit": "held-out student",
+    "repetitions": 500,
+    "note": "Uses best-validation seed per length; interval excludes training-seed uncertainty."
+  },
+  "scope": "Held-out learners answering known question-bank items; not unseen questions, general mathematics ability, or demonstrated improvement in learning",
+  "smoke_run_only": false
+}

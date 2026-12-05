@@ -1,0 +1,29 @@
+{
+  "source_rows": 1382727,
+  "excluded_bad_keys": [
+    43,
+    84,
+    206,
+    860
+  ],
+  "seed": 20261205,
+  "protocol": "New test drawn from original training students; original test excluded entirely. All upgrade models retrained from scratch and exclude fresh-test students. Original validation reused for selection. Fresh-test students were seen by the historical v1 model; v1 checkpoint is not used or compared on this new holdout.",
+  "history": "last up to 50 strictly earlier first attempts; minimum 10; same-timestamp target outcomes excluded",
+  "splits": {
+    "train": {
+      "students": 2753,
+      "examples": 750131,
+      "positive_rate": 0.534505307674408
+    },
+    "validation": {
+      "students": 737,
+      "examples": 192009,
+      "positive_rate": 0.5442505478858948
+    },
+    "fresh_test": {
+      "students": 689,
+      "examples": 186977,
+      "positive_rate": 0.5287923216819763
+    }
+  }
+}

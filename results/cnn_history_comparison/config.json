@@ -1,0 +1,21 @@
+{
+  "split_seed": 42,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "lengths": [
+    5,
+    10
+  ],
+  "max_epochs": 15,
+  "patience": 3,
+  "batch_size": 1024,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "embedding_dim": 32,
+  "channels": 64,
+  "dropout": 0.2,
+  "max_students": null
+}

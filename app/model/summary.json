@@ -1,0 +1,80 @@
+{
+  "selected": {
+    "name": "neural_seed_ensemble",
+    "members": [
+      "topic_gru_seed42",
+      "topic_gru_seed43",
+      "topic_gru_seed44"
+    ],
+    "weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "threshold": 0.49000000000000005,
+    "minimum_history": 10,
+    "maximum_history": 50,
+    "validation": {
+      "name": "neural_seed_ensemble",
+      "accuracy": 0.7252732944809879,
+      "roc_auc": 0.7951805078812881,
+      "log_loss": 0.5394799884004384,
+      "brier_score": 0.1825184626917514,
+      "f1": 0.7381068226275705,
+      "threshold": 0.49000000000000005
+    },
+    "selection_rule": "validation accuracy, then log loss; fixed candidate models, blends and threshold grid"
+  },
+  "fresh_test": {
+    "name": "neural_seed_ensemble",
+    "split": "fresh_test",
+    "accuracy": 0.7224204046487,
+    "roc_auc": 0.790260297612147,
+    "log_loss": 0.5445604009825201,
+    "brier_score": 0.18441160228878808,
+    "f1": 0.7248455931080185,
+    "threshold": 0.49000000000000005
+  },
+  "fresh_baseline": {
+    "name": "baseline_cnn_seed42",
+    "split": "fresh_test",
+    "accuracy": 0.702931376586425,
+    "roc_auc": 0.7681833200974502,
+    "log_loss": 0.5702081896327458,
+    "brier_score": 0.19440963305978337,
+    "f1": 0.7047944004209251,
+    "threshold": 0.52
+  },
+  "history_slices": {
+    "10_to_19_previous": {
+      "examples": 6981,
+      "accuracy": 0.7281191806331471,
+      "roc_auc": 0.8022396153013884,
+      "log_loss": 0.5272105342008918,
+      "brier_score": 0.17751024308034202,
+      "f1": 0.7758620689655172,
+      "threshold": 0.49000000000000005
+    },
+    "20_to_49_previous": {
+      "examples": 20941,
+      "accuracy": 0.7300988491476051,
+      "roc_auc": 0.8012731060557866,
+      "log_loss": 0.5272211779479544,
+      "brier_score": 0.17844345001912154,
+      "f1": 0.7700569568755086,
+      "threshold": 0.49000000000000005
+    },
+    "50_previous": {
+      "examples": 159055,
+      "accuracy": 0.721159347395555,
+      "roc_auc": 0.786749397424651,
+      "log_loss": 0.5476047572716614,
+      "brier_score": 0.18550026636922093,
+      "f1": 0.7149257280960554,
+      "threshold": 0.49000000000000005
+    }
+  },
+  "reached_90_percent_accuracy": false,
+  "smoke_run_only": false,
+  "scope": "Known questions, disjoint students, chronological history. New split, not directly comparable with old 70.4% test. Fresh-test students previously belonged to v1 training, but no v1 weights or fresh-test responses fit/select the new models."
+}

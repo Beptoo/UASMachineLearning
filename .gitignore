@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+data/
+work/
+catboost_info/
+
+# Preserve the model and labelled question assets required by the demo.
+# Raw learner-response data and per-response prediction dumps are not committed.
+split_students.json
+*target_ids.npz
+*_probabilities.npy
