@@ -53,10 +53,11 @@ Eksperimen CNN awal menghasilkan akurasi 70,41% dan AUC 0,7704 pada data uji awa
 
 ## Pelatihan di Google Colab
 
-Unggah salah satu notebook dari folder `notebooks/` ke Colab, pilih **GPU T4**, lalu jalankan seluruh sel. Kedua notebook sudah memuat kode yang diperlukan dan mengunduh data dari ZIP publik resmi, tanpa memerlukan kunci Kaggle. Hubungkan Google Drive milik sendiri saat diminta agar checkpoint dan hasil ekspor tersimpan.
+Unggah salah satu notebook ke Colab, pilih **GPU T4**, lalu jalankan seluruh sel. Setiap notebook sudah memuat kode yang diperlukan dan mengunduh data dari ZIP publik resmi, tanpa memerlukan kunci Kaggle. Hubungkan Google Drive milik sendiri saat diminta agar checkpoint dan hasil ekspor tersimpan.
 
-- `Eedi_Maths_5_vs_10_Training.ipynb`: perbandingan panjang riwayat pada eksperimen CNN awal.
-- `Eedi_Maths_Accuracy_Upgrade.ipynb`: perbandingan model dengan informasi topik dan riwayat, termasuk ensemble terpilih.
+- `notebooks/upi/Eedi_Maths_Metodologi_Valid.ipynb`: eksperimen dengan protokol evaluasi yang dibekukan sebelum data uji dibuka. Berisi ablasi bertahap (CNN-5 → CNN-10 → GRU-10 → GRU-50 → + topik → + fitur tabular), 3 seed untuk setiap model, dan cluster bootstrap per siswa dengan koreksi Holm. Notebook ini belum mengekspor model untuk aplikasi.
+- `notebooks/ojan/Eedi_Maths_5_vs_10_Training.ipynb`: eksperimen CNN awal, perbandingan riwayat 5 dan 10 jawaban.
+- `notebooks/ojan/Eedi_Maths_Accuracy_Upgrade.ipynb`: eksperimen lanjutan dengan informasi topik dan riwayat, termasuk ensemble GRU yang dipakai aplikasi.
 
 ZIP hasil ekspor berisi folder `deployment/` yang memuat model, aset fitur, dan gambar soal. Folder `training/` berisi modul pelatihan yang dapat digunakan kembali. Jika modul tersebut diubah, kode yang tertanam di dalam notebook perlu diperbarui atau dibuat ulang secara terpisah.
 
@@ -74,7 +75,7 @@ ZIP hasil ekspor berisi folder `deployment/` yang memuat model, aset fitur, dan 
 
 ```text
 app/          Backend Python, frontend sederhana, model terlatih, dan aset soal
-notebooks/    Notebook Colab yang dapat dijalankan secara mandiri
+notebooks/    Notebook Colab yang dapat dijalankan secara mandiri (ojan/: eksperimen awal, upi/: protokol valid)
 training/     Modul pelatihan yang dapat digunakan kembali
 results/      Tabel hasil, ringkasan, audit/konfigurasi, dan kurva pelatihan
 tests/        Pengujian integrasi lokal menggunakan model yang disertakan
