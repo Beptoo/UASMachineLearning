@@ -1,0 +1,31 @@
+{
+  "name": "eedi-maths-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node --env-file=.env.local scripts/seed.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "db:local": "node scripts/local-mongo.mjs",
+    "images:local": "node scripts/copy-local-images.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^7.0.0",
+    "next": "^16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "cloudinary": "^2.7.0",
+    "mongodb-memory-server": "^12.0.0",
+    "typescript": "^5.9.0"
+  }
+}

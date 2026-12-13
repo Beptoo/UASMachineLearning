@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# local development data (npm run db:local, npm run images:local)
+.local/
+public/local-images/
